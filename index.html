@@ -1053,6 +1053,7 @@
       width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
       font: inherit; font-size: 0.9rem; background: var(--surface); color: var(--text);
     }
+    .lung-field textarea.lung-textarea { min-height: 90px; font-family: inherit; font-size: 0.9rem; padding: 0.5rem 0.7rem; }
     .lung-inline { display: flex; gap: 0.4rem; align-items: center; }
     .lung-inline span { color: var(--text-muted); font-size: 0.85rem; }
     .lung-output-card { position: sticky; top: 1rem; }
@@ -1258,7 +1259,7 @@
           
       <div class="view-inner">
         <div class="draft-banner" id="lungDraftBanner">
-          <strong>Sample / draft layout.</strong> A mock-up of a CAP-style lung cancer resection form, using high-level checklist headings only (procedure, laterality, tumour site, histologic type, grade, tumour size, visceral pleural invasion, margins, lymph nodes, staging). It is <strong>not</strong> an official CAP protocol form and not a finished protocol implementation. All generated wording below is sample wording.
+          <strong>Sample / draft layout.</strong> A lung cancer resection form based on the checklist headings (procedure, specimen laterality, tumor focality, tumor site, invasive and total tumor size, histologic type, patterns and grade, spread through air spaces, visceral pleura invasion, lymphovascular invasion, margins, additional findings). It is <strong>not</strong> an official CAP protocol form and not a finished protocol implementation. Fields left blank print as *.
         </div>
         <div class="biopsy-organ-row" role="tablist" aria-label="Resection specimen type" style="margin-bottom:0">
           <span class="section-label">Specimen</span>
@@ -1276,53 +1277,48 @@
               <h3>Specimen</h3>
               <div class="lung-grid">
                 <div class="lung-field"><label class="section-label" for="lungProcedure">Procedure</label>
-                  <select id="lungProcedure"><option>Lobectomy</option><option>Segmentectomy</option><option>Wedge resection</option><option>Bilobectomy</option><option>Pneumonectomy</option><option>Other (specify)</option><option>Not specified</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungLaterality">Specimen laterality</label>
-                  <select id="lungLaterality"><option>Right</option><option>Left</option><option>Not specified</option></select></div>
+                  <select id="lungProcedure"><option value="">—</option><option>Lobectomy</option><option>Segmentectomy</option><option>Wedge resection</option><option>Bilobectomy</option><option>Pneumonectomy</option><option>Other (specify)</option><option>Not specified</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungLaterality">Specimen Laterality</label>
+                  <select id="lungLaterality"><option value="">—</option><option>Right</option><option>Left</option><option>Not specified</option></select></div>
               </div>
             </div>
 
             <div class="lung-group">
-              <h3>Tumour</h3>
+              <h3>Tumor</h3>
               <div class="lung-grid">
-                <div class="lung-field"><label class="section-label" for="lungSite">Tumour site</label>
-                  <select id="lungSite"><option>Upper lobe</option><option>Middle lobe</option><option>Lower lobe</option><option>Main bronchus</option><option>Other (specify)</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungHistology">Histologic type</label>
-                  <select id="lungHistology"><option>Adenocarcinoma</option><option>Squamous cell carcinoma</option><option>Adenosquamous carcinoma</option><option>Large cell carcinoma</option><option>Small cell carcinoma</option><option>Carcinoid tumour</option><option>Other (specify)</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungGrade">Histologic grade</label>
-                  <select id="lungGrade"><option>G1, well differentiated</option><option>G2, moderately differentiated</option><option>G3, poorly differentiated</option><option>G4, undifferentiated</option><option>GX, cannot be assessed</option><option>Not applicable</option></select></div>
-                <div class="lung-field"><label class="section-label">Tumour size (greatest dimension)</label>
-                  <div class="lung-inline"><input type="number" id="lungSizeA" min="0" step="0.1" aria-label="Greatest dimension cm"/><span>×</span><input type="number" id="lungSizeB" min="0" step="0.1" aria-label="Second dimension cm"/><span>×</span><input type="number" id="lungSizeC" min="0" step="0.1" aria-label="Third dimension cm"/><span>cm</span></div></div>
-                <div class="lung-field full"><label class="section-label" for="lungVpi">Visceral pleural invasion</label>
-                  <select id="lungVpi"><option>Not identified</option><option>Present</option><option>Cannot be determined</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungFocality">Tumor Focality</label>
+                  <select id="lungFocality"><option value="">—</option><option>Unifocal</option><option>Multifocal</option><option>Cannot be determined</option><option>Not specified</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungSite">Tumor Site</label>
+                  <select id="lungSite"><option value="">—</option><option>Upper lobe</option><option>Middle lobe</option><option>Lower lobe</option><option>Main bronchus</option><option>Other (specify)</option><option>Not specified</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungInvasiveSize">Invasive Tumor Size</label>
+                  <input type="text" id="lungInvasiveSize" placeholder="e.g. 2.4 x 2.0 x 1.6 cm" autocomplete="off"/></div>
+                <div class="lung-field"><label class="section-label" for="lungTotalSize">Total Tumor size</label>
+                  <input type="text" id="lungTotalSize" placeholder="e.g. 3.0 x 2.0 x 1.6 cm" autocomplete="off"/></div>
+                <div class="lung-field"><label class="section-label" for="lungHistology">Histologic Type</label>
+                  <select id="lungHistology"><option value="">—</option><option>Adenocarcinoma</option><option>Squamous cell carcinoma</option><option>Adenosquamous carcinoma</option><option>Large cell carcinoma</option><option>Small cell carcinoma</option><option>Carcinoid tumor</option><option>Other (specify)</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungPatterns">Histologic Patterns</label>
+                  <input type="text" id="lungPatterns" placeholder="e.g. Acinar 60%, lepidic 30%, solid 10%" autocomplete="off"/></div>
+                <div class="lung-field"><label class="section-label" for="lungGrade">Histologic Grade</label>
+                  <select id="lungGrade"><option value="">—</option><option>G1, well differentiated</option><option>G2, moderately differentiated</option><option>G3, poorly differentiated</option><option>G4, undifferentiated</option><option>GX, cannot be assessed</option><option>Not applicable</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungStas">Spread Through Air Spaces</label>
+                  <select id="lungStas"><option value="">—</option><option>Not identified</option><option>Present</option><option>Cannot be determined</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungVpi">Visceral Pleura Invasion</label>
+                  <select id="lungVpi"><option value="">—</option><option>Not identified</option><option>Present</option><option>Cannot be determined</option></select></div>
+                <div class="lung-field"><label class="section-label" for="lungLvi">Lymphovascular Invasion</label>
+                  <select id="lungLvi"><option value="">—</option><option>Not identified</option><option>Present</option><option>Cannot be determined</option></select></div>
               </div>
             </div>
 
             <div class="lung-group">
               <h3>Margins</h3>
-              <div class="lung-grid">
-                <div class="lung-field"><label class="section-label" for="lungMarginBronchial">Bronchial margin</label>
-                  <select id="lungMarginBronchial"><option>Uninvolved by invasive carcinoma</option><option>Involved by invasive carcinoma</option><option>Cannot be assessed</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungMarginVascular">Vascular margin</label>
-                  <select id="lungMarginVascular"><option>Uninvolved by invasive carcinoma</option><option>Involved by invasive carcinoma</option><option>Cannot be assessed</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungMarginParenchymal">Parenchymal margin (wedge / segmentectomy)</label>
-                  <select id="lungMarginParenchymal"><option>Not applicable</option><option>Uninvolved by invasive carcinoma</option><option>Involved by invasive carcinoma</option><option>Cannot be assessed</option></select></div>
-              </div>
+              <p class="biopsy-hint" style="margin:0">The report always states: The resection margins are all clear.</p>
             </div>
 
             <div class="lung-group">
-              <h3>Lymph nodes and staging</h3>
+              <h3>Additional findings</h3>
               <div class="lung-grid">
-                <div class="lung-field"><label class="section-label" for="lungLnExamined">Regional lymph nodes examined</label>
-                  <input type="number" id="lungLnExamined" min="0" step="1"/></div>
-                <div class="lung-field"><label class="section-label" for="lungLnInvolved">Regional lymph nodes involved</label>
-                  <input type="number" id="lungLnInvolved" min="0" step="1"/></div>
-                <div class="lung-field"><label class="section-label" for="lungPt">pT category (sample list)</label>
-                  <select id="lungPt"><option>pT1a</option><option>pT1b</option><option>pT1c</option><option>pT2a</option><option>pT2b</option><option>pT3</option><option>pT4</option><option>pTis</option><option>pTX</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungPn">pN category (sample list)</label>
-                  <select id="lungPn"><option>pN0</option><option>pN1</option><option>pN2</option><option>pNX</option></select></div>
-                <div class="lung-field"><label class="section-label" for="lungPm">pM category (sample list)</label>
-                  <select id="lungPm"><option>Not applicable</option><option>pM1a</option><option>pM1b</option><option>pM1c</option></select></div>
+                <div class="lung-field full"><label class="section-label" for="lungAdditional">Additional findings</label>
+                  <textarea id="lungAdditional" class="lung-textarea" rows="4" placeholder="Optional free text"></textarea></div>
               </div>
             </div>
 
@@ -1340,7 +1336,7 @@
               <button type="button" class="btn-primary" id="lungCopyBtn">Copy</button>
               <span class="status-msg" id="lungStatus" role="status"></span>
             </div>
-            <p class="biopsy-hint">Sample output for layout review only. Line order, labels and staging follow a CAP-style synoptic layout in outline; final wording to be agreed.</p>
+            <p class="biopsy-hint">Sample output for layout review only. Blank fields print as *. Margins always read "The resection margins are all clear."</p>
           </section>
         </div>
         <p class="disclaimer">Created by Eric Fu. Sample UI for review — not published.</p>
@@ -1392,7 +1388,7 @@
               <h2 class="card-title" id="input-card-title">Unformatted input</h2>
             </div>
             <label class="section-label" for="inputText">Report text</label>
-            <textarea id="inputText" placeholder="The format required is as follows:&#10;Histological type: Adenocarcinoma&#10;Tumour extent: Invades submucosa" spellcheck="false"></textarea>
+            <textarea id="inputText" placeholder="The format required is as follows:&#10;Histological type: Adenocarcinoma&#10;Tumor extent: Invades submucosa" spellcheck="false"></textarea>
             <div class="actions-bar" role="toolbar" aria-label="Report actions" style="margin:0.85rem 0 0">
               <button type="button" id="formatBtn" class="btn-primary">
                 <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
@@ -1498,7 +1494,7 @@
             <div class="bm-banner">Buttons 0–9 mean 0–90%. Results update when the four values sum to 100%.</div>
             
     <section class="card" aria-labelledby="input-title">
-      <h2 class="card-title" id="input-title">% tumour by intensity</h2>
+      <h2 class="card-title" id="input-title">% tumor by intensity</h2>
       <div class="rows" id="rows"></div>
       <div class="total-row">
         <div id="totalBadge" class="total ok" aria-live="polite">Total 100%</div>
@@ -4531,12 +4527,36 @@ function detectIsSection(name, body, link, link2){
   return false;
 }
 
+/* American English: normalize British spellings in template text loaded from the sheet or the embedded snapshot. Link URLs are left unchanged. */
+const BRITISH_TO_AMERICAN = {
+  tumour:'tumor', tumours:'tumors',
+  behaviour:'behavior', behaviours:'behaviors', behavioural:'behavioral',
+  colour:'color', colours:'colors', coloured:'colored', colourless:'colorless',
+  centre:'center', centres:'centers', centred:'centered',
+  favour:'favor', favourable:'favorable',
+  oedema:'edema', oedematous:'edematous',
+  haematoma:'hematoma', haematomas:'hematomas', haemorrhagic:'hemorrhagic', haemorrhage:'hemorrhage', haemosiderin:'hemosiderin', haematoxylin:'hematoxylin',
+  anaemia:'anemia', anaemic:'anemic',
+  oesophagus:'esophagus', oesophageal:'esophageal', oesophago:'esophago',
+  labelled:'labeled', labelling:'labeling',
+  caecum:'cecum', caecal:'cecal', ileocaecal:'ileocecal'
+};
+function toAmericanSpelling(text){
+  return String(text == null ? '' : text).replace(/[A-Za-z]+/g, (w) => {
+    const us = BRITISH_TO_AMERICAN[w.toLowerCase()];
+    if(!us) return w;
+    if(w === w.toUpperCase() && w !== w.toLowerCase()) return us.toUpperCase();
+    if(w[0] === w[0].toUpperCase()) return us[0].toUpperCase() + us.slice(1);
+    return us;
+  });
+}
+
 function parseRowsFromCSV(csvRows){
   const out = [];
   for(let i = 1; i < csvRows.length; i++){
     const r = csvRows[i];
-    const name = (r[0] || '').toString().trim();
-    const body = (r[1] || '').toString();
+    const name = toAmericanSpelling((r[0] || '').toString().trim());
+    const body = toAmericanSpelling((r[1] || '').toString());
     const link = (r[2] || '').toString().trim();
     const link2 = (r[3] || '').toString().trim();
     if(!name) continue;
@@ -5148,7 +5168,7 @@ runBlockFormat();
     inv.className = 'prostate-involvement';
     inv.maxLength = 40;
     inv.placeholder = 'e.g. 50% or < 5%';
-    inv.setAttribute('aria-label', 'Tumour involvement');
+    inv.setAttribute('aria-label', 'Tumor involvement');
     inv.autocomplete = 'off';
     inv.addEventListener('input', function(){
       prostateState.cores[index].involvement = inv.value;
@@ -5569,58 +5589,63 @@ document.addEventListener("DOMContentLoaded", () => {
   showSection(location.hash.slice(1) || 'biopsy', false);
 })();
 
-/* ---------- Lung resection sample form (draft, sample wording) ---------- */
+/* ---------- Lung resection form (draft, sample wording) ---------- */
 (function(){
-  const ids = ['lungProcedure','lungLaterality','lungSite','lungHistology','lungGrade','lungSizeA','lungSizeB','lungSizeC','lungVpi','lungMarginBronchial','lungMarginVascular','lungMarginParenchymal','lungLnExamined','lungLnInvolved','lungPt','lungPn','lungPm'];
+  const ids = ['lungProcedure','lungLaterality','lungFocality','lungSite','lungInvasiveSize','lungTotalSize','lungHistology','lungPatterns','lungGrade','lungStas','lungVpi','lungLvi','lungAdditional'];
   const el = {};
   ids.forEach(id => el[id] = document.getElementById(id));
   if(!el.lungProcedure) return;
   const out = document.getElementById('lungOutput');
   const status = document.getElementById('lungStatus');
-  const SAMPLE = { lungProcedure:'Lobectomy', lungLaterality:'Right', lungSite:'Upper lobe', lungHistology:'Adenocarcinoma', lungGrade:'G2, moderately differentiated', lungSizeA:'2.4', lungSizeB:'2.0', lungSizeC:'1.6', lungVpi:'Not identified', lungMarginBronchial:'Uninvolved by invasive carcinoma', lungMarginVascular:'Uninvolved by invasive carcinoma', lungMarginParenchymal:'Not applicable', lungLnExamined:'12', lungLnInvolved:'0', lungPt:'pT1c', lungPn:'pN0', lungPm:'Not applicable' };
+  const SAMPLE = { lungProcedure:'Lobectomy', lungLaterality:'Right', lungFocality:'Unifocal', lungSite:'Upper lobe', lungInvasiveSize:'2.4 x 2.0 x 1.6 cm', lungTotalSize:'2.4 x 2.0 x 1.6 cm', lungHistology:'Adenocarcinoma', lungPatterns:'Acinar 60%, lepidic 30%, solid 10%', lungGrade:'G2, moderately differentiated', lungStas:'Not identified', lungVpi:'Not identified', lungLvi:'Not identified', lungAdditional:'' };
+  const EQ = '='.repeat(83);
+  const DASH = '-'.repeat(83);
 
-  function pad(label, value){
-    const key = label + ':';
-    return key + ' '.repeat(Math.max(40 - key.length, 2)) + value;
+  function v(id){
+    const t = String(el[id].value == null ? '' : el[id].value).trim();
+    return t === '' ? '*' : t;
   }
-  function dims(){
-    const d = [el.lungSizeA.value, el.lungSizeB.value, el.lungSizeC.value].map(v => String(v).trim()).filter(Boolean);
-    return d.length ? d.join(' x ') + ' cm' : '___ cm';
-  }
-  function site(){
-    const s = el.lungSite.value;
-    if(/lobe$/.test(s) && /^(Right|Left)$/.test(el.lungLaterality.value)) return el.lungLaterality.value.toLowerCase() + ' ' + s.toLowerCase();
-    return s.toLowerCase();
-  }
-  function render(){
-    const ln = (el.lungLnInvolved.value.trim() === '' || el.lungLnExamined.value.trim() === '') ? '___ of ___ involved' : el.lungLnInvolved.value + ' of ' + el.lungLnExamined.value + ' involved';
+  function line(label, id){ return label + ': ' + v(id); }
+  function buildReport(){
     const lines = [
-      '*** SAMPLE OUTPUT — draft layout, not for clinical use ***',
+      'The major findings are summarized as follows:',
+      EQ,
+      'SPECIMEN',
+      DASH,
+      line('Procedure', 'lungProcedure'),
+      line('Specimen Laterality', 'lungLaterality'),
       '',
-      'LUNG, ' + site() + ', ' + el.lungProcedure.value.toLowerCase() + ':',
-      '- ' + el.lungHistology.value.toUpperCase() + ' (sample wording).',
+      'TUMOR',
+      DASH,
+      line('Tumor Focality', 'lungFocality'),
+      line('Tumor Site', 'lungSite'),
+      line('Invasive Tumor Size', 'lungInvasiveSize'),
+      line('Total Tumor size', 'lungTotalSize'),
+      line('Histologic Type', 'lungHistology'),
+      line('Histologic Patterns', 'lungPatterns'),
+      line('Histologic Grade', 'lungGrade'),
+      line('Spread Through Air Spaces', 'lungStas'),
+      line('Visceral Pleura Invasion', 'lungVpi'),
+      line('Lymphovascular Invasion', 'lungLvi'),
       '',
-      pad('Procedure', el.lungProcedure.value),
-      pad('Specimen laterality', el.lungLaterality.value),
-      pad('Tumour site', el.lungSite.value),
-      pad('Histologic type', el.lungHistology.value),
-      pad('Histologic grade', el.lungGrade.value),
-      pad('Tumour size', dims()),
-      pad('Visceral pleural invasion', el.lungVpi.value),
-      'Margins:',
-      pad('  Bronchial margin', el.lungMarginBronchial.value),
-      pad('  Vascular margin', el.lungMarginVascular.value),
-      pad('  Parenchymal margin', el.lungMarginParenchymal.value),
-      pad('Regional lymph nodes', ln),
-      pad('Pathologic stage (sample)', [el.lungPt.value, el.lungPn.value, el.lungPm.value === 'Not applicable' ? '' : el.lungPm.value].filter(Boolean).join(' '))
+      'MARGINS',
+      DASH,
+      'The resection margins are all clear.',
+      '',
+      'ADDITIONAL FINDINGS',
+      DASH
     ];
-    out.textContent = lines.join('\n');
+    const extra = String(el.lungAdditional.value || '').replace(/^\s*\n/, '').replace(/\s+$/, '');
+    if(extra.trim() !== '') lines.push(extra);
+    lines.push(EQ);
+    return lines.join('\n');
   }
+  function render(){ out.textContent = buildReport(); }
   function loadSample(){ ids.forEach(id => el[id].value = SAMPLE[id]); render(); }
   ids.forEach(id => { el[id].addEventListener('input', render); el[id].addEventListener('change', render); });
   document.getElementById('lungSampleBtn').addEventListener('click', () => { loadSample(); status.textContent = 'Sample case loaded.'; status.className = 'status-msg ok'; });
   document.getElementById('lungClearBtn').addEventListener('click', () => {
-    ids.forEach(id => { const e = el[id]; if(e.tagName === 'SELECT') e.selectedIndex = 0; else e.value = ''; });
+    ids.forEach(id => { el[id].value = ''; });
     status.textContent = ''; render();
   });
   document.getElementById('lungCopyBtn').addEventListener('click', async () => {
