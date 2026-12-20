@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Cancer Reporting Formatter v2 — Sample UI</title>
+  <title>Cancer Reporting Formatter v2</title>
   <style>
     :root {
       --bg: #eef1f4;
@@ -1139,6 +1139,156 @@
       .header-right { width: 100%; justify-content: flex-end; }
       .v2-header .app-title { white-space: normal; }
     }
+
+    /* ================= reporting-v2 handbook restyle (preview) ================= */
+    :root {
+      --hb-top: #2b4553;
+      --hb-top-2: #345263;
+      --hb-side: #fafbfc;
+      --hb-page: #f6f7f8;
+      --hb-line: #e4e8ec;
+      --hb-ink: #1f2a33;
+      --hb-muted: #6b7785;
+      --panel-bg: #f3f7fa;
+      --panel-border: #3f6f86;
+    }
+    body.mode-block { --panel-bg: #fbf4f7; --panel-border: #b5567f; }
+    body.mode-biopsy { --panel-bg: #f3f5fb; --panel-border: #4a63ad; }
+    body { background: var(--hb-page); color: var(--hb-ink); }
+
+    /* Top bar */
+    .v2-header {
+      height: 52px; background: var(--hb-top); color: #fff; padding: 0 1rem; gap: 1.25rem;
+      border-bottom: 1px solid rgba(0,0,0,0.12);
+    }
+    .v2-header .app-brand { gap: 0.6rem; flex: 0 0 auto; }
+    .v2-header .app-brand-mark { width: 28px; height: 28px; border-radius: 7px; background: #f2f6f7; }
+    .v2-header .app-brand-mark svg { stroke: var(--hb-top); width: 17px; height: 17px; }
+    .v2-header .app-title { font-size: 0.95rem; font-weight: 650; }
+    .v2-header .app-subtitle { font-size: 0.66rem; opacity: 0.72; }
+    .hb-search { position: relative; flex: 1 1 420px; max-width: 520px; margin: 0 auto; }
+    .hb-search > .hb-ico { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: rgba(255,255,255,0.7); fill: none; stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+    .hb-search input {
+      width: 100%; height: 32px; padding: 0 0.8rem 0 2.1rem; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.10); color: #fff;
+      font: inherit; font-size: 0.82rem; outline: none;
+    }
+    .hb-search input::placeholder { color: rgba(255,255,255,0.6); }
+    .hb-search input:focus { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); }
+    .hb-search input::-webkit-search-cancel-button { filter: invert(1); }
+    .hb-results {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50;
+      background: #fff; color: var(--hb-ink); border: 1px solid var(--hb-line); border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(20, 35, 45, 0.16); max-height: 60vh; overflow-y: auto; padding: 0.35rem;
+    }
+    .hb-results .hb-group { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hb-muted); padding: 0.4rem 0.55rem 0.2rem; }
+    .hb-results button {
+      display: flex; width: 100%; justify-content: space-between; gap: 0.75rem; text-align: left; border: none; background: transparent;
+      padding: 0.42rem 0.55rem; border-radius: 6px; font: inherit; font-size: 0.84rem; color: var(--hb-ink); cursor: pointer;
+    }
+    .hb-results button:hover, .hb-results button.hl { background: #eef3f6; }
+    .hb-results button .where { color: var(--hb-muted); font-size: 0.74rem; white-space: nowrap; }
+    .hb-results .hb-none { padding: 0.6rem 0.55rem; color: var(--hb-muted); font-size: 0.84rem; }
+    .v2-header .header-status { background: rgba(255,255,255,0.10); font-size: 0.76rem; padding: 0.28rem 0.65rem; }
+    .sample-badge { font-size: 0.64rem; padding: 0.2rem 0.55rem; }
+
+    /* Sidebar */
+    .v2-nav { flex-basis: 250px; background: var(--hb-side); border-right: 1px solid var(--hb-line); padding: 0.6rem 0.5rem; gap: 1px; }
+    .v2-nav-label { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--hb-ink); padding: 0.35rem 0.55rem 0.5rem; }
+    .hb-ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .nav-btn {
+      font-size: 0.84rem; font-weight: 550; padding: 0.42rem 0.55rem; border-radius: 6px; color: #33404b; gap: 0.55rem; align-items: center;
+    }
+    .nav-btn .nav-ico { width: 16px; display: inline-flex; align-items: center; justify-content: center; opacity: 0.8; }
+    .nav-btn .nav-sub { display: none; }
+    .nav-btn:hover { background: #f0f3f5; }
+    .nav-btn.active { background: #e8eef1; color: var(--hb-top); font-weight: 650; }
+    .nav-btn.active .nav-ico { opacity: 1; }
+    .nav-group { display: flex; flex-direction: column; }
+    .nav-group-head { display: flex; align-items: center; gap: 2px; }
+    .nav-group-head .nav-btn { flex: 1; min-width: 0; }
+    .nav-toggle { border: none; background: transparent; width: 24px; height: 24px; border-radius: 5px; display: grid; place-items: center; color: #8a96a1; cursor: pointer; padding: 0; flex-shrink: 0; }
+    .nav-toggle:hover { background: #eef1f3; color: var(--hb-ink); }
+    .hb-chev { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+    .nav-group[data-open="true"] > .nav-group-head .hb-chev { transform: rotate(90deg); }
+    .nav-children { display: none; flex-direction: column; gap: 1px; margin: 1px 0 3px 1.05rem; padding-left: 0.55rem; border-left: 1px solid var(--hb-line); }
+    .nav-group[data-open="true"] > .nav-children { display: flex; }
+    .nav-child {
+      border: none; background: transparent; text-align: left; font: inherit; font-size: 0.8rem; color: #4b5864;
+      padding: 0.32rem 0.55rem; border-radius: 5px; cursor: pointer;
+    }
+    .nav-child:hover { background: #f0f3f5; color: var(--hb-ink); }
+    .nav-child.active { background: #e8eef1; color: var(--hb-top); font-weight: 650; }
+    .nav-group.hb-hide, .nav-btn.hb-hide, .nav-child.hb-hide { display: none !important; }
+    .hb-nav-empty { font-size: 0.78rem; color: var(--hb-muted); padding: 0.4rem 0.6rem; margin: 0; }
+    .v2-nav-foot { font-size: 0.7rem; }
+
+    /* Page head */
+    .v2-main { background: var(--hb-page); }
+    .v2-topbar { background: transparent; border-bottom: none; padding: 1rem 2rem 0.4rem; align-items: flex-start; }
+    .hb-pagehead { min-width: 0; }
+    .v2-crumb { font-size: 0.74rem; color: var(--hb-muted); margin: 0 0 0.55rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .hb-crumb-sep { opacity: 0.7; }
+    .hb-crumb-extra { white-space: nowrap; }
+    .hb-crumb-extra .hb-crumb-sep { margin-right: 0.4rem; }
+    .v2-title { font-size: 1.65rem; font-weight: 700; color: #1b2730; letter-spacing: -0.015em; line-height: 1.2; }
+    .hb-subtitle { margin: 0.2rem 0 0; font-size: 0.98rem; color: #3d4a55; }
+    .hb-subtitle[hidden] { display: none; }
+    .hb-meta { margin: 0.55rem 0 0; display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; font-size: 0.74rem; color: var(--hb-muted); }
+    .hb-meta .hb-chip { border: 1px solid var(--hb-line); background: #fff; border-radius: 4px; padding: 0.1rem 0.45rem; color: #4b5864; }
+    .hb-meta .hb-chip.accent { background: #eef3f6; border-color: #d5e0e6; color: var(--hb-top); }
+    .v2-topbar-right { padding-top: 1.6rem; }
+    .subtabs { background: #fff; border-radius: 6px; border-color: #d3dbe1; padding: 2px; }
+    .subtabs button { border-radius: 4px; font-size: 0.8rem; padding: 0.3rem 0.8rem; background: #fff; }
+    .subtabs button.active { background: var(--hb-top); color: #fff; }
+
+    /* Content panels: soft tint with a colored left border */
+    .view-inner, .legacy-pane .block-pane-inner, .legacy-pane .biopsy-pane-inner, .left-pane.format-only { max-width: 1180px; }
+    .view-inner { padding: 0.9rem 2rem 2rem; }
+    .biopsy-pane-inner, .block-pane-inner { padding-top: 0.9rem !important; }
+    .left-pane.format-only { padding-top: 0.9rem; }
+    .card {
+      background: var(--panel-bg); border: 1px solid #e2e8ec; border-left: 4px solid var(--panel-border);
+      border-radius: 6px; box-shadow: none;
+    }
+    body.mode-block .card, body.mode-biopsy .card { border-color: #e2e8ec; border-left-color: var(--panel-border); }
+    .card-title { color: #22303a; }
+    .placeholder { background: var(--panel-bg); border: 1px dashed #c9d4db; border-left: 4px solid var(--panel-border); border-radius: 6px; text-align: left; padding: 1.4rem 1.3rem; }
+    .placeholder p { margin: 0; }
+    .draft-banner { border-left: 4px solid #d9a62e; border-radius: 6px; }
+    #view-tools .bm-banner { border-left: 4px solid var(--panel-border); border-radius: 6px; background: var(--panel-bg); }
+    textarea, input[type="text"], select { background: #fff; }
+
+    @media (max-width: 1100px) {
+      .hb-search { max-width: 360px; }
+    }
+    @media (max-width: 860px) {
+      .v2-header { height: auto; flex-wrap: wrap; padding: 0.5rem 0.9rem; row-gap: 0.45rem; gap: 0.6rem; }
+      .hb-search { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
+      .v2-nav { flex: 0 0 auto; background: var(--hb-side); padding: 0.4rem 0.6rem; gap: 0.3rem; align-items: center; }
+      .v2-nav-label { display: none; }
+      .nav-btn .nav-ico { display: inline-flex; }
+      .nav-group { flex-direction: row; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+      .nav-toggle { display: none; }
+      .nav-children, .nav-group[data-open="true"] > .nav-children {
+        display: none; flex-direction: row; margin: 0; padding: 0; border-left: none; gap: 0.3rem;
+      }
+      .nav-group.hb-current > .nav-children { display: flex; }
+      .nav-child { white-space: nowrap; border: 1px solid var(--hb-line); border-radius: 999px; background: #fff; padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+      .nav-child.active { border-color: var(--hb-top); background: #e8eef1; }
+      .nav-btn { border-radius: 999px; }
+      .v2-topbar { padding: 0.8rem 1rem 0.2rem; }
+      .v2-topbar-right { padding-top: 0.4rem; }
+      .v2-title { font-size: 1.35rem; }
+      .hb-subtitle { font-size: 0.9rem; }
+      .view-inner { padding: 0.75rem 1rem 2rem; }
+    }
+    @media (max-width: 560px) {
+      .v2-header .app-brand-mark { display: grid; }
+      .v2-header .header-right { width: auto; margin-left: auto; }
+      .v2-header .header-status span#statusText { display: none; }
+      .v2-title { font-size: 1.25rem; }
+    }
   </style>
 </head>
 <body class="mode-format" data-section="biopsy">
@@ -1153,33 +1303,39 @@
         <p class="app-subtitle">Pathology reporting · macroscopic · cytology · biopsy · resection</p>
       </div>
     </div>
+    <div class="hb-search" role="search">
+      <svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input type="search" id="hbSearch" placeholder="Search sections and templates…" aria-label="Search sections and templates" autocomplete="off" aria-controls="hbSearchResults" aria-expanded="false"/>
+      <div class="hb-results" id="hbSearchResults" role="listbox" hidden></div>
+    </div>
     <div class="header-right">
       <div class="header-status" id="templateStatus" role="status" aria-live="polite">
         <span class="status-dot" id="statusDot" aria-hidden="true"></span>
         <span id="statusText">Loading templates…</span>
       </div>
-      <span class="sample-badge">Sample UI · not published</span>
     </div>
   </header>
 
   <div class="v2-shell">
     <nav class="v2-nav" aria-label="Sections">
-      <div class="v2-nav-label">Sections</div>
-      <button type="button" class="nav-btn" data-section="macro"><span class="nav-ico" aria-hidden="true">◌</span><span class="nav-text">Macroscopic description<span class="nav-sub">Empty for now</span></span></button>
-      <button type="button" class="nav-btn" data-section="cytology"><span class="nav-ico" aria-hidden="true">◌</span><span class="nav-text">Cytology<span class="nav-sub">Empty for now</span></span></button>
-      <button type="button" class="nav-btn" data-section="biopsy"><span class="nav-ico" aria-hidden="true">▤</span><span class="nav-text">Small biopsy<span class="nav-sub">Gastric · Prostate</span></span></button>
-      <button type="button" class="nav-btn" data-section="resection"><span class="nav-ico" aria-hidden="true">▣</span><span class="nav-text">Resection / excision<span class="nav-sub">Lung (sample)</span></span></button>
-      <button type="button" class="nav-btn" data-section="misc"><span class="nav-ico" aria-hidden="true">◌</span><span class="nav-text">Miscellaneous template<span class="nav-sub">Empty for now</span></span></button>
-      <button type="button" class="nav-btn" data-section="formatter"><span class="nav-ico" aria-hidden="true">≡</span><span class="nav-text">Formatter<span class="nav-sub">Report · Block key</span></span></button>
-      <button type="button" class="nav-btn" data-section="tools"><span class="nav-ico" aria-hidden="true">✚</span><span class="nav-text">Useful tools<span class="nav-sub">Breast biomarker</span></span></button>
-      <div class="v2-nav-foot">Sample layout for review only.</div>
+      <div class="v2-nav-label"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16"/></svg>Contents</div>
+      <button type="button" class="nav-btn" data-section="macro"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span><span class="nav-text">Macroscopic description<span class="nav-sub">Empty for now</span></span></button>
+      <button type="button" class="nav-btn" data-section="cytology"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-text">Cytology<span class="nav-sub">Empty for now</span></span></button>
+      <div class="nav-group" data-group="biopsy" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="biopsy"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></span><span class="nav-text">Small biopsy<span class="nav-sub">Gastric · Prostate</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Small biopsy"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="biopsy" data-child="gastric">Gastric</button><button type="button" class="nav-child" data-goto="biopsy" data-child="prostate">Prostate</button></div></div>
+      <div class="nav-group" data-group="resection" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="resection"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="nav-text">Resection / excision<span class="nav-sub">Lung cancer resection</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Resection / excision"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="resection" data-child="lung">Lung cancer resection</button></div></div>
+      <button type="button" class="nav-btn" data-section="misc"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="nav-text">Miscellaneous template<span class="nav-sub">Empty for now</span></span></button>
+      <div class="nav-group" data-group="formatter" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="formatter"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h12"/></svg></span><span class="nav-text">Formatter<span class="nav-sub">Report · Block key</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Formatter"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="formatter" data-child="report">Report</button><button type="button" class="nav-child" data-goto="formatter" data-child="block">Block key</button></div></div>
+      <div class="nav-group" data-group="tools" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="tools"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5a4 4 0 0 0-5 5L4 15l5 5 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-2.5z"/></svg></span><span class="nav-text">Useful tools<span class="nav-sub">Breast biomarker</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Useful tools"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="tools" data-child="biomarker">Breast biomarker</button></div></div>
+      <p class="hb-nav-empty" id="hbNavEmpty" hidden>No matching sections.</p>
     </nav>
 
     <div class="v2-main">
       <div class="v2-topbar">
-        <div>
-          <p class="v2-crumb" id="v2Crumb">Small biopsy</p>
+        <div class="hb-pagehead">
+          <p class="v2-crumb" id="v2CrumbWrap"><span class="hb-crumb-home">Cancer Reporting Formatter v2</span><span class="hb-crumb-sep" aria-hidden="true">›</span><span id="v2Crumb">Small biopsy</span><span class="hb-crumb-extra" id="hbCrumbExtra"></span></p>
           <h2 class="v2-title" id="v2Title">Small biopsy</h2>
+          <p class="hb-subtitle" id="hbSubtitle"></p>
+          <p class="hb-meta" id="hbMeta"></p>
         </div>
         <div class="v2-topbar-right">
           <div class="subtabs" id="formatterTabs" role="tablist" aria-label="Formatter tool" hidden>
@@ -1258,9 +1414,6 @@
         <section class="view" id="view-resection" data-view="resection">
           
       <div class="view-inner">
-        <div class="draft-banner" id="lungDraftBanner">
-          <strong>Sample / draft layout.</strong> A lung cancer resection form based on the checklist headings (procedure, specimen laterality, tumor focality, tumor site, invasive and total tumor size, histologic type, patterns and grade, spread through air spaces, visceral pleura invasion, lymphovascular invasion, margins, additional findings). It is <strong>not</strong> an official CAP protocol form and not a finished protocol implementation. Fields left blank print as *.
-        </div>
         <div class="biopsy-organ-row" role="tablist" aria-label="Resection specimen type" style="margin-bottom:0">
           <span class="section-label">Specimen</span>
           <button type="button" class="organ-btn active" aria-pressed="true">Lung cancer resection</button>
@@ -1269,7 +1422,7 @@
         <div class="lung-split">
           <section class="card" aria-labelledby="lung-form-title">
             <div class="card-header">
-              <h2 class="card-title" id="lung-form-title">Lung resection — checklist fields <span class="sample-tag">Sample</span></h2>
+              <h2 class="card-title" id="lung-form-title">Lung resection — checklist fields</h2>
               <button type="button" class="btn-ghost" id="lungSampleBtn">Load sample case</button>
             </div>
 
@@ -1329,17 +1482,17 @@
 
           <section class="card lung-output-card" aria-labelledby="lung-output-title">
             <div class="card-header">
-              <h2 class="card-title" id="lung-output-title">Generated report <span class="sample-tag">Sample wording</span></h2>
+              <h2 class="card-title" id="lung-output-title">Generated report</h2>
             </div>
-            <pre id="lungOutput" class="output-pre" aria-live="polite" aria-label="Sample lung resection report"></pre>
+            <pre id="lungOutput" class="output-pre" aria-live="polite" aria-label="Lung resection report"></pre>
             <div class="actions-bar" style="margin:0.75rem 0 0">
               <button type="button" class="btn-primary" id="lungCopyBtn">Copy</button>
               <span class="status-msg" id="lungStatus" role="status"></span>
             </div>
-            <p class="biopsy-hint">Sample output for layout review only. Blank fields print as *. Margins always read "The resection margins are all clear."</p>
+            <p class="biopsy-hint">Blank fields print as *. Margins always read "The resection margins are all clear."</p>
           </section>
         </div>
-        <p class="disclaimer">Created by Eric Fu. Sample UI for review — not published.</p>
+        <p class="disclaimer">Created by Eric Fu.</p>
       </div>
 
         </section>
@@ -5535,7 +5688,7 @@ document.addEventListener("DOMContentLoaded", () => {
     macro:     { crumb: 'Macroscopic description', title: 'Macroscopic description' },
     cytology:  { crumb: 'Cytology', title: 'Cytology' },
     biopsy:    { crumb: 'Small biopsy', title: 'Small biopsy' },
-    resection: { crumb: 'Resection / excision', title: 'Resection / excision · Lung cancer resection (sample)' },
+    resection: { crumb: 'Resection / excision', title: 'Resection / excision · Lung cancer resection' },
     misc:      { crumb: 'Miscellaneous template', title: 'Miscellaneous template' },
     formatter: { crumb: 'Formatter', title: 'Formatter' },
     tools:     { crumb: 'Useful tools', title: 'Useful tools · Breast biomarker calculator' }
@@ -5655,6 +5808,190 @@ document.addEventListener("DOMContentLoaded", () => {
   loadSample();
 })();
 
+  </script>
+
+  <script>
+/* ---------- handbook restyle (preview): sidebar children, page head, search ---------- */
+(function(){
+  const PAGES = {
+    macro:     { sub: 'Macroscopic description', meta: ['Empty for now'] },
+    cytology:  { sub: 'Cytology', meta: ['Empty for now'] },
+    biopsy:    { sub: 'Small biopsy', meta: ['Gastric', 'Prostate'] },
+    resection: { sub: 'Resection / excision', meta: ['Lung cancer resection'] },
+    misc:      { sub: 'Miscellaneous template', meta: ['Empty for now'] },
+    formatter: { sub: 'Formatter', meta: ['Report', 'Block key'] },
+    tools:     { sub: 'Useful tools', meta: ['Breast biomarker calculator'] }
+  };
+  const $ = id => document.getElementById(id);
+  const section = () => document.body.dataset.section || 'biopsy';
+  const organ = () => ($('organProstateBtn') && $('organProstateBtn').classList.contains('active')) ? 'prostate' : 'gastric';
+  const fmtTab = () => ($('fmtBlockWrap') && !$('fmtBlockWrap').hidden) ? 'block' : 'report';
+
+  function refresh(){
+    const key = section();
+    const p = PAGES[key] || PAGES.biopsy;
+    let child = '';
+    if(key === 'biopsy') child = organ() === 'prostate' ? 'Prostate' : 'Gastric';
+    if(key === 'resection') child = 'Lung cancer resection';
+    if(key === 'formatter') child = fmtTab() === 'block' ? 'Block key' : 'Report';
+    if(key === 'tools') child = 'Breast biomarker';
+    const subEl = $('hbSubtitle');
+    const subText = p.sub + (child && child !== p.sub ? ' · ' + child : '');
+    subEl.textContent = subText;
+    const titleText = $('v2Title').textContent.trim();
+    subEl.hidden = titleText === subText || titleText.indexOf(subText) === 0 || subText === p.sub && titleText.indexOf(p.sub) === 0;
+    $('hbCrumbExtra').textContent = '';
+    if(child && child !== (SECTIONS_CRUMB[key] || '')){
+      $('hbCrumbExtra').innerHTML = '<span class="hb-crumb-sep" aria-hidden="true">›</span>';
+      $('hbCrumbExtra').appendChild(document.createTextNode(child));
+    }
+    const meta = $('hbMeta'); meta.innerHTML = '';
+    p.meta.forEach(m => { const c = document.createElement('span'); c.className = 'hb-chip' + (m === child ? ' accent' : ''); c.textContent = m; meta.appendChild(c); });
+
+    document.querySelectorAll('.nav-group').forEach(g => g.classList.toggle('hb-current', g.dataset.group === key));
+    document.querySelectorAll('.nav-child').forEach(c => {
+      const g = c.dataset.goto, ch = c.dataset.child;
+      let on = g === key;
+      if(on && g === 'biopsy') on = ch === organ();
+      if(on && g === 'formatter') on = ch === fmtTab();
+      c.classList.toggle('active', on);
+      if(on) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current');
+    });
+    if(window.matchMedia('(max-width: 860px)').matches){
+      const nav = document.querySelector('.v2-nav');
+      const target = document.querySelector('.nav-btn.active');
+      if(nav && target){
+        const nr = nav.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        if(tr.left < nr.left + 8 || tr.right > nr.right - 8) nav.scrollLeft += (tr.left - nr.left) - 12;
+      }
+    }
+  }
+  const SECTIONS_CRUMB = { macro: 'Macroscopic description', cytology: 'Cytology', biopsy: 'Small biopsy', resection: 'Resection / excision', misc: 'Miscellaneous template', formatter: 'Formatter', tools: 'Useful tools' };
+
+  function go(key){
+    const btn = document.querySelector('.nav-btn[data-section="' + key + '"]');
+    if(btn) btn.click();
+  }
+  document.querySelectorAll('.nav-child').forEach(c => c.addEventListener('click', () => {
+    const g = c.dataset.goto, ch = c.dataset.child;
+    go(g);
+    if(g === 'biopsy'){ const b = $(ch === 'prostate' ? 'organProstateBtn' : 'organGastricBtn'); if(b) b.click(); }
+    if(g === 'formatter'){ const b = $(ch === 'block' ? 'fmtBlockTab' : 'fmtReportTab'); if(b) b.click(); }
+    refresh();
+  }));
+  document.querySelectorAll('.nav-toggle').forEach(t => t.addEventListener('click', () => {
+    const g = t.closest('.nav-group');
+    const open = g.dataset.open !== 'true';
+    g.dataset.open = String(open);
+    t.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', e => {
+    if(e.target.closest('.nav-btn, .organ-btn, .subtabs button')) setTimeout(refresh, 0);
+  });
+  window.addEventListener('hashchange', () => setTimeout(refresh, 0));
+
+  /* ----- Search: filters the sidebar and lists matching sections and report templates ----- */
+  const input = $('hbSearch');
+  const results = $('hbSearchResults');
+  const navEmpty = $('hbNavEmpty');
+  const INDEX = [
+    { label: 'Macroscopic description', where: 'Section', key: 'macro' },
+    { label: 'Cytology', where: 'Section', key: 'cytology' },
+    { label: 'Small biopsy', where: 'Section', key: 'biopsy' },
+    { label: 'Gastric biopsy', where: 'Small biopsy', key: 'biopsy', child: 'gastric' },
+    { label: 'Prostate biopsy', where: 'Small biopsy', key: 'biopsy', child: 'prostate' },
+    { label: 'Resection / excision', where: 'Section', key: 'resection' },
+    { label: 'Lung cancer resection', where: 'Resection / excision', key: 'resection', child: 'lung' },
+    { label: 'Miscellaneous template', where: 'Section', key: 'misc' },
+    { label: 'Formatter', where: 'Section', key: 'formatter' },
+    { label: 'Report formatter', where: 'Formatter', key: 'formatter', child: 'report' },
+    { label: 'Block key formatter', where: 'Formatter', key: 'formatter', child: 'block' },
+    { label: 'Useful tools', where: 'Section', key: 'tools' },
+    { label: 'Breast biomarker calculator', where: 'Useful tools', key: 'tools', child: 'biomarker' }
+  ];
+  function templates(){
+    const out = [];
+    try{
+      (categories || []).forEach((cat, ci) => (cat.templates || []).forEach((t, ti) => out.push({ label: t.name, where: cat.label, cat: ci, tpl: ti })));
+    }catch(e){}
+    return out;
+  }
+  function openTemplate(cat, tpl){
+    go('formatter');
+    const rb = $('fmtReportTab'); if(rb) rb.click();
+    const cs = $('categorySelect'), ts = $('templateSelect');
+    cs.value = String(cat);
+    cs.dispatchEvent(new Event('change'));
+    ts.value = String(tpl);
+    ts.dispatchEvent(new Event('change'));
+    refresh();
+  }
+  function norm(s){ return String(s || '').toLowerCase(); }
+  let current = [];
+  function render(){
+    const q = norm(input.value).trim();
+    // Sidebar filter
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hit = txt => terms.every(t => norm(txt).includes(t));
+    let visible = 0;
+    document.querySelectorAll('.v2-nav > .nav-btn, .v2-nav > .nav-group').forEach(node => {
+      if(!q){ node.classList.remove('hb-hide'); node.querySelectorAll('.nav-child').forEach(c => c.classList.remove('hb-hide')); visible++; return; }
+      if(node.classList.contains('nav-group')){
+        const parentHit = hit(node.querySelector('.nav-btn').textContent);
+        let any = parentHit;
+        node.querySelectorAll('.nav-child').forEach(c => { const h = parentHit || hit(c.textContent + ' ' + node.querySelector('.nav-btn').textContent); c.classList.toggle('hb-hide', !h); if(h) any = true; });
+        node.classList.toggle('hb-hide', !any);
+        if(any){ node.dataset.open = 'true'; visible++; }
+      } else {
+        const h = hit(node.textContent);
+        node.classList.toggle('hb-hide', !h);
+        if(h) visible++;
+      }
+    });
+    navEmpty.hidden = !(q && visible === 0);
+
+    // Dropdown
+    results.innerHTML = '';
+    current = [];
+    if(!q){ results.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+    const secs = INDEX.filter(i => hit(i.label + ' ' + i.where));
+    const tpls = templates().filter(t => hit(t.label)).slice(0, 12);
+    const addGroup = name => { const g = document.createElement('div'); g.className = 'hb-group'; g.textContent = name; results.appendChild(g); };
+    const addItem = (item, kind) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option');
+      const l = document.createElement('span'); l.textContent = item.label;
+      const w = document.createElement('span'); w.className = 'where'; w.textContent = item.where;
+      b.append(l, w);
+      b.addEventListener('click', () => pick(kind, item));
+      results.appendChild(b); current.push(b);
+    };
+    if(secs.length){ addGroup('Sections'); secs.forEach(i => addItem(i, 'section')); }
+    if(tpls.length){ addGroup('Report templates'); tpls.forEach(i => addItem(i, 'template')); }
+    if(!secs.length && !tpls.length){ const n = document.createElement('div'); n.className = 'hb-none'; n.textContent = 'No matching sections or templates.'; results.appendChild(n); }
+    results.hidden = false; input.setAttribute('aria-expanded', 'true');
+  }
+  function pick(kind, item){
+    if(kind === 'template'){ openTemplate(item.cat, item.tpl); }
+    else {
+      go(item.key);
+      if(item.child){
+        const sel = item.key === 'biopsy' ? (item.child === 'prostate' ? 'organProstateBtn' : 'organGastricBtn')
+          : item.key === 'formatter' ? (item.child === 'block' ? 'fmtBlockTab' : 'fmtReportTab') : null;
+        if(sel && $(sel)) $(sel).click();
+      }
+    }
+    input.value = ''; render(); refresh(); input.blur();
+  }
+  input.addEventListener('input', render);
+  input.addEventListener('focus', () => { if(input.value.trim()) render(); });
+  input.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ input.value = ''; render(); input.blur(); }
+    if(e.key === 'Enter' && current.length){ e.preventDefault(); current[0].click(); }
+  });
+  document.addEventListener('click', e => { if(!e.target.closest('.hb-search')){ results.hidden = true; input.setAttribute('aria-expanded', 'false'); } });
+
+  setTimeout(refresh, 0);
+})();
   </script>
 </body>
 </html>
