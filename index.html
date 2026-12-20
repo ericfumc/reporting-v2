@@ -1322,7 +1322,7 @@
       <button type="button" class="nav-btn" data-section="macro"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span><span class="nav-text">Macroscopic description<span class="nav-sub">Empty for now</span></span></button>
       <button type="button" class="nav-btn" data-section="cytology"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-text">Cytology<span class="nav-sub">Empty for now</span></span></button>
       <div class="nav-group" data-group="biopsy" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="biopsy"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></span><span class="nav-text">Small biopsy<span class="nav-sub">Gastric · Prostate</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Small biopsy"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="biopsy" data-child="gastric">Gastric</button><button type="button" class="nav-child" data-goto="biopsy" data-child="prostate">Prostate</button></div></div>
-      <div class="nav-group" data-group="resection" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="resection"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="nav-text">Resection / excision<span class="nav-sub">Lung cancer resection</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Resection / excision"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="resection" data-child="lung">Lung cancer resection</button></div></div>
+      <div class="nav-group" data-group="resection" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="resection"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="nav-text">Cancer reporting<span class="nav-sub">Lung cancer resection</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Cancer reporting"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="resection" data-child="lung">Lung cancer resection</button></div></div>
       <button type="button" class="nav-btn" data-section="misc"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="nav-text">Miscellaneous template<span class="nav-sub">Empty for now</span></span></button>
       <div class="nav-group" data-group="formatter" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="formatter"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h12"/></svg></span><span class="nav-text">Formatter<span class="nav-sub">Report · Block key</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Formatter"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="formatter" data-child="report">Report</button><button type="button" class="nav-child" data-goto="formatter" data-child="block">Block key</button></div></div>
       <div class="nav-group" data-group="tools" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="tools"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5a4 4 0 0 0-5 5L4 15l5 5 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-2.5z"/></svg></span><span class="nav-text">Useful tools<span class="nav-sub">Breast biomarker</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Useful tools"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="tools" data-child="biomarker">Breast biomarker</button></div></div>
@@ -5688,7 +5688,7 @@ document.addEventListener("DOMContentLoaded", () => {
     macro:     { crumb: 'Macroscopic description', title: 'Macroscopic description' },
     cytology:  { crumb: 'Cytology', title: 'Cytology' },
     biopsy:    { crumb: 'Small biopsy', title: 'Small biopsy' },
-    resection: { crumb: 'Resection / excision', title: 'Resection / excision · Lung cancer resection' },
+    resection: { crumb: 'Cancer reporting', title: 'Cancer reporting · Lung cancer resection' },
     misc:      { crumb: 'Miscellaneous template', title: 'Miscellaneous template' },
     formatter: { crumb: 'Formatter', title: 'Formatter' },
     tools:     { crumb: 'Useful tools', title: 'Useful tools · Breast biomarker calculator' }
@@ -5817,7 +5817,7 @@ document.addEventListener("DOMContentLoaded", () => {
     macro:     { sub: 'Macroscopic description', meta: ['Empty for now'] },
     cytology:  { sub: 'Cytology', meta: ['Empty for now'] },
     biopsy:    { sub: 'Small biopsy', meta: ['Gastric', 'Prostate'] },
-    resection: { sub: 'Resection / excision', meta: ['Lung cancer resection'] },
+    resection: { sub: 'Cancer reporting', meta: ['Lung cancer resection'] },
     misc:      { sub: 'Miscellaneous template', meta: ['Empty for now'] },
     formatter: { sub: 'Formatter', meta: ['Report', 'Block key'] },
     tools:     { sub: 'Useful tools', meta: ['Breast biomarker calculator'] }
@@ -5866,7 +5866,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   }
-  const SECTIONS_CRUMB = { macro: 'Macroscopic description', cytology: 'Cytology', biopsy: 'Small biopsy', resection: 'Resection / excision', misc: 'Miscellaneous template', formatter: 'Formatter', tools: 'Useful tools' };
+  const SECTIONS_CRUMB = { macro: 'Macroscopic description', cytology: 'Cytology', biopsy: 'Small biopsy', resection: 'Cancer reporting', misc: 'Miscellaneous template', formatter: 'Formatter', tools: 'Useful tools' };
 
   function go(key){
     const btn = document.querySelector('.nav-btn[data-section="' + key + '"]');
@@ -5900,8 +5900,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { label: 'Small biopsy', where: 'Section', key: 'biopsy' },
     { label: 'Gastric biopsy', where: 'Small biopsy', key: 'biopsy', child: 'gastric' },
     { label: 'Prostate biopsy', where: 'Small biopsy', key: 'biopsy', child: 'prostate' },
-    { label: 'Resection / excision', where: 'Section', key: 'resection' },
-    { label: 'Lung cancer resection', where: 'Resection / excision', key: 'resection', child: 'lung' },
+    { label: 'Cancer reporting', where: 'Section', key: 'resection' },
+    { label: 'Lung cancer resection', where: 'Cancer reporting', key: 'resection', child: 'lung' },
     { label: 'Miscellaneous template', where: 'Section', key: 'misc' },
     { label: 'Formatter', where: 'Section', key: 'formatter' },
     { label: 'Report formatter', where: 'Formatter', key: 'formatter', child: 'report' },
