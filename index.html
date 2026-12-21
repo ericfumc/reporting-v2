@@ -1382,12 +1382,16 @@
             <div class="lung-group">
               <h3>Specimen</h3>
               <div class="lung-grid">
-                <div class="lung-field"><label class="section-label" for="mpDesignation">Specimen labeled as</label>
+                <div class="lung-field"><label class="section-label" for="mpDesignation">Specimen designated</label>
                   <input type="text" id="mpDesignation" placeholder="Designation" autocomplete="off"/></div>
                 <div class="lung-field pros-field"><label class="section-label" for="mpReceipt">Receipt</label>
                   <select id="mpReceipt"><option value="">Not stated</option><option value="formalin">In formalin</option><option value="fresh">Fresh</option><option value="freshFormalin">Fresh, then placed in formalin</option></select></div>
-                <div class="lung-field full"><label class="section-label" for="mpProcedure">Operative procedure</label>
+                <div class="lung-field pros-field"><label class="section-label" for="mpIntegrity">Specimen integrity</label>
+                  <select id="mpIntegrity"><option value="">Not stated</option><option value="intact">Intact</option></select></div>
+                <div class="lung-field"><label class="section-label" for="mpProcedure">Operative procedure</label>
                   <input type="text" id="mpProcedure" placeholder="As stated by the clinician" autocomplete="off"/></div>
+                <div class="lung-field full"><label class="section-label" for="mpConsisting">Consisting of</label>
+                  <input type="text" id="mpConsisting" placeholder="a prostate and bilateral seminal vesicles en bloc" autocomplete="off"/></div>
               </div>
             </div>
 
@@ -1420,7 +1424,23 @@
               <p class="pros-hint">A side is described only when marked Present. If both sides are Absent, the output states that the seminal vesicles are absent.</p>
             </div>
 
+            <div class="lung-group">
+              <h3>Vasa deferentia</h3>
+              <div class="lung-grid">
+                <div class="lung-field"><label class="section-label" for="mpVasLeftLen">Left vas deferens length (cm)</label>
+                  <input type="text" id="mpVasLeftLen" inputmode="decimal" autocomplete="off"/></div>
+                <div class="lung-field"><label class="section-label" for="mpVasLeftDia">Left vas deferens diameter (cm)</label>
+                  <input type="text" id="mpVasLeftDia" inputmode="decimal" autocomplete="off"/></div>
+                <div class="lung-field"><label class="section-label" for="mpVasRightLen">Right vas deferens length (cm)</label>
+                  <input type="text" id="mpVasRightLen" inputmode="decimal" autocomplete="off"/></div>
+                <div class="lung-field"><label class="section-label" for="mpVasRightDia">Right vas deferens diameter (cm)</label>
+                  <input type="text" id="mpVasRightDia" inputmode="decimal" autocomplete="off"/></div>
+              </div>
+              <p class="pros-hint">A side is described when either of its measurements is filled. A blank measurement on a described side prints as *.</p>
+            </div>
+
             <div class="actions-bar" style="margin:1rem 0 0">
+              <button type="button" class="btn-secondary" id="mpLoadRecentBtn">Load recent case</button>
               <button type="button" class="btn-secondary" id="mpClearBtn">Clear</button>
             </div>
           </section>
@@ -6462,7 +6482,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ---------- Macroscopic description > Prostate: organ measurements only ---------- */
 (function(){
   const $ = id => document.getElementById(id);
-  const ids = ['mpDesignation','mpReceipt','mpProcedure','mpApexBase','mpRightLeft','mpAntPost','mpWeight','mpSvLeft','mpSvLeftDim','mpSvRight','mpSvRightDim'];
+  const ids = ['mpDesignation','mpReceipt','mpIntegrity','mpProcedure','mpConsisting','mpApexBase','mpRightLeft','mpAntPost','mpWeight','mpSvLeft','mpSvLeftDim','mpSvRight','mpSvRightDim','mpVasLeftLen','mpVasLeftDia','mpVasRightLen','mpVasRightDia'];
   const el = {};
   ids.forEach(id => el[id] = $(id));
   if(!el.mpDesignation) return;
@@ -6490,18 +6510,57 @@ document.addEventListener("DOMContentLoaded", () => {
     return sentences.join(' ');
   }
 
-  function build(){
-    let text = 'Specimen labeled as "' + v('mpDesignation') + '"' + (RECEIPT[el.mpReceipt.value] || '') + '.';
+  function submittedSentence(){
     const proc = raw('mpProcedure');
-    if(proc !== '') text += ' It is a ' + proc + ' specimen.';
+    if(proc === '') return '';
+    let intro;
+    if(el.mpIntegrity.value === 'intact') intro = 'Submitted is an intact ';
+    else intro = 'Submitted is ' + (/^[aeiou]/i.test(proc) ? 'an ' : 'a ');
+    let s = intro + proc + ' specimen';
+    const cons = raw('mpConsisting');
+    if(cons !== '') s += ', consisting of ' + cons;
+    return s + '.';
+  }
+
+  function vasSide(side, lenId, diaId){
+    if(raw(lenId) === '' && raw(diaId) === '') return '';
+    return 'the ' + side + ' vas deferens measures ' + v(lenId) + ' cm in length x ' + v(diaId) + ' cm in diameter';
+  }
+  function vasSentence(){
+    const L = vasSide('left', 'mpVasLeftLen', 'mpVasLeftDia');
+    const R = vasSide('right', 'mpVasRightLen', 'mpVasRightDia');
+    if(!L && !R) return '';
+    const joined = L && R ? L + ' and ' + R : (L || R);
+    return joined.charAt(0).toUpperCase() + joined.slice(1) + '.';
+  }
+
+  function build(){
+    const receipt = RECEIPT[el.mpReceipt.value] || '';
+    let text = 'Specimen designated ' + v('mpDesignation') + (receipt ? ',' + receipt : '') + '.';
+    const sub = submittedSentence();
+    if(sub) text += ' ' + sub;
     text += ' The prostate measures ' + v('mpApexBase') + ' cm (apex-base) x ' + v('mpRightLeft') + ' cm (right-left) x ' + v('mpAntPost') + ' cm (anterior-posterior).';
     text += ' It weighs ' + v('mpWeight') + ' g.';
     const sv = svSentence();
     if(sv) text += ' ' + sv;
+    const vas = vasSentence();
+    if(vas) text += ' ' + vas;
     return text;
   }
   function render(){ out.textContent = build(); }
   ids.forEach(id => { el[id].addEventListener('input', render); el[id].addEventListener('change', render); });
+  const RECENT = {
+    mpDesignation: 'prostate, excision', mpReceipt: 'fresh', mpIntegrity: 'intact',
+    mpProcedure: 'radical prostatectomy', mpConsisting: 'a prostate and bilateral seminal vesicles en bloc',
+    mpApexBase: '4.3', mpRightLeft: '6.0', mpAntPost: '3.5', mpWeight: '49',
+    mpSvLeft: 'present', mpSvLeftDim: '2.5', mpSvRight: '', mpSvRightDim: '',
+    mpVasLeftLen: '2.5', mpVasLeftDia: '0.5', mpVasRightLen: '3.0', mpVasRightDia: '0.5'
+  };
+  $('mpLoadRecentBtn').addEventListener('click', () => {
+    ids.forEach(id => { el[id].value = RECENT[id] == null ? '' : RECENT[id]; });
+    status.textContent = ''; status.className = 'status-msg';
+    render();
+  });
   $('mpClearBtn').addEventListener('click', () => {
     ids.forEach(id => { el[id].value = ''; });
     status.textContent = ''; status.className = 'status-msg';
