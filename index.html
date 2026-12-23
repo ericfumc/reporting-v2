@@ -1321,6 +1321,14 @@
     /* Macroscopic description > Prostate */
     .mp-output-card .output-pre { min-height: 180px; white-space: pre-wrap; }
     .mp-src { margin-top: 0.6rem; }
+    /* Macroscopic description > Lymph node dissection */
+    #lndInput { min-height: 110px; }
+    .lnd-specimen { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem 0.9rem; margin-top: 0.85rem; }
+    .lnd-specimen h3 { margin: 0 0 0.6rem; font-size: 0.95rem; text-transform: none; letter-spacing: 0; color: var(--text); }
+    .lnd-specimen h3 .lnd-desig { font-weight: 500; color: var(--text-muted); }
+    .lnd-dims { margin-top: 0.55rem; }
+    .lnd-dims .lnd-dim-label { display: block; color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.25rem; }
+    .lnd-output-card .output-pre { min-height: 260px; white-space: pre-wrap; }
   </style>
 </head>
 <body class="mode-format" data-section="biopsy">
@@ -1351,7 +1359,7 @@
   <div class="v2-shell">
     <nav class="v2-nav" aria-label="Sections">
       <div class="v2-nav-label"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16"/></svg>Contents</div>
-      <div class="nav-group" data-group="macro" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="macro"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span><span class="nav-text">Macroscopic description<span class="nav-sub">Prostate</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Macroscopic description"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="macro" data-child="prostate">Prostate</button></div></div>
+      <div class="nav-group" data-group="macro" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="macro"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span><span class="nav-text">Macroscopic description<span class="nav-sub">Prostate · Lymph node dissection</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Macroscopic description"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="macro" data-child="prostate">Prostate</button><button type="button" class="nav-child" data-goto="macro" data-child="lymphNode">Lymph node dissection</button></div></div>
       <button type="button" class="nav-btn" data-section="cytology"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-text">Cytology<span class="nav-sub">Empty for now</span></span></button>
       <div class="nav-group" data-group="biopsy" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="biopsy"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></span><span class="nav-text">Small biopsy<span class="nav-sub">Gastric · Prostate</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Small biopsy"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="biopsy" data-child="gastric">Gastric</button><button type="button" class="nav-child" data-goto="biopsy" data-child="prostate">Prostate</button></div></div>
       <div class="nav-group" data-group="resection" data-open="true"><div class="nav-group-head"><button type="button" class="nav-btn" data-section="resection"><span class="nav-ico" aria-hidden="true"><svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="nav-text">Cancer reporting<span class="nav-sub">Lung cancer resection · Prostate Cancer · Gastric cancer</span></span></button><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Expand or collapse Cancer reporting"><svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="nav-children"><button type="button" class="nav-child" data-goto="resection" data-child="lung">Lung cancer resection</button><button type="button" class="nav-child" data-goto="resection" data-child="prostateCancer">Prostate Cancer</button><button type="button" class="nav-child" data-goto="resection" data-child="gastricCancer">Gastric cancer</button></div></div>
@@ -1380,6 +1388,7 @@
       <div class="v2-content" id="v2Content">
         <section class="view" id="view-macro" data-view="macro">
           <div class="view-inner">
+            <div id="macroProstateWrap">
             <div class="pros-split lung-split mp-split">
           <section class="card" aria-labelledby="mp-form-title">
             <div class="card-header">
@@ -1465,6 +1474,42 @@
             <p class="pros-hint mp-src">Sources: <a href="https://www.rcpa.edu.au/pathology-resources/macroscopic-cut-up-manual/genitourinary/prostate" target="_blank" rel="noopener">RCPA Macroscopic Cut-up Manual: Prostate</a> · <a href="https://www.uclahealth.org/sites/default/files/documents/Radical%20Prostatectomy%2004.15.22.pdf" target="_blank" rel="noopener">UCLA Radical Prostatectomy grossing guidelines</a> · <a href="https://ericfumc.github.io/reporting/pdf/macro/Prostate-dictation-template-2-0.pdf" target="_blank" rel="noopener">Prostate macroscopic reporting dictation template 2.0</a></p>
           </section>
         </div>
+            </div>
+            <div id="macroLndWrap" hidden>
+            <div class="pros-split lung-split lnd-split">
+          <section class="card" aria-labelledby="lnd-form-title">
+            <div class="card-header">
+              <h2 class="card-title" id="lnd-form-title">Lymph node dissection — macroscopic description</h2>
+            </div>
+
+            <div class="lung-group">
+              <h3>Specimens</h3>
+              <div class="lung-field full"><label class="section-label" for="lndInput">Specimen list (one specimen per line, starting with a label such as I., II., III.)</label>
+                <textarea id="lndInput" spellcheck="false" placeholder="I.    Lymph node, station 6, resection&#10;II.   Lymph node, station 1, resection&#10;III.  Lymph node, station 2, resection"></textarea></div>
+              <p class="pros-hint">Each labeled line creates a separate form below. The text after the label is the specimen designation.</p>
+            </div>
+
+            <div id="lndForms"></div>
+
+            <div class="actions-bar" style="margin:1rem 0 0">
+              <button type="button" class="btn-secondary" id="lndSampleBtn">Load sample case</button>
+              <button type="button" class="btn-secondary" id="lndClearBtn">Clear</button>
+            </div>
+          </section>
+
+          <section class="card lung-output-card pros-output-card lnd-output-card" aria-labelledby="lnd-output-title">
+            <div class="card-header">
+              <h2 class="card-title" id="lnd-output-title">Generated macroscopic description</h2>
+            </div>
+            <pre id="lndOutput" class="output-pre" aria-live="polite" aria-label="Lymph node dissection macroscopic description"></pre>
+            <div class="actions-bar" style="margin:0.75rem 0 0">
+              <button type="button" class="btn-primary" id="lndCopyBtn">Copy</button>
+              <span class="status-msg" id="lndStatus" role="status"></span>
+            </div>
+            <p class="biopsy-hint">Blank fields print as *. Specimen paragraphs are separated by a blank line.</p>
+          </section>
+            </div>
+            </div>
           </div>
         </section>
 
@@ -6293,7 +6338,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ---------- handbook restyle (preview): sidebar children, page head, search ---------- */
 (function(){
   const PAGES = {
-    macro:     { sub: 'Macroscopic description', meta: ['Prostate'] },
+    macro:     { sub: 'Macroscopic description', meta: ['Prostate', 'Lymph node dissection'] },
     cytology:  { sub: 'Cytology', meta: ['Empty for now'] },
     biopsy:    { sub: 'Small biopsy', meta: ['Gastric', 'Prostate'] },
     resection: { sub: 'Cancer reporting', meta: ['Lung cancer resection', 'Prostate Cancer', 'Gastric cancer'] },
@@ -6314,7 +6359,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if(key === 'resection') child = ({ prostate: 'Prostate Cancer', gastric: 'Gastric cancer' })[window.resectionType && window.resectionType()] || 'Lung cancer resection';
     if(key === 'formatter') child = fmtTab() === 'block' ? 'Block key' : 'Report';
     if(key === 'tools') child = 'Breast biomarker';
-    if(key === 'macro') child = 'Prostate';
+    if(key === 'macro') child = (window.macroType && window.macroType() === 'lymphNode') ? 'Lymph node dissection' : 'Prostate';
     const subEl = $('hbSubtitle');
     const subText = p.sub + (child && child !== p.sub ? ' · ' + child : '');
     subEl.textContent = subText;
@@ -6335,6 +6380,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if(on && g === 'biopsy') on = ch === organ();
       if(on && g === 'formatter') on = ch === fmtTab();
       if(on && g === 'resection') on = ch === (({ prostate: 'prostateCancer', gastric: 'gastricCancer' })[window.resectionType && window.resectionType()] || 'lung');
+      if(on && g === 'macro') on = ch === ((window.macroType && window.macroType()) || 'prostate');
       c.classList.toggle('active', on);
       if(on) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current');
     });
@@ -6358,6 +6404,7 @@ document.addEventListener("DOMContentLoaded", () => {
     go(g);
     if(g === 'biopsy'){ const b = $(ch === 'prostate' ? 'organProstateBtn' : 'organGastricBtn'); if(b) b.click(); }
     if(g === 'formatter'){ const b = $(ch === 'block' ? 'fmtBlockTab' : 'fmtReportTab'); if(b) b.click(); }
+    if(g === 'macro' && window.setMacroType) window.setMacroType(ch === 'lymphNode' ? 'lymphNode' : 'prostate');
     if(g === 'resection' && window.setResectionType) window.setResectionType(ch === 'prostateCancer' ? 'prostate' : ch === 'gastricCancer' ? 'gastric' : 'lung');
     refresh();
   }));
@@ -6380,6 +6427,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const INDEX = [
     { label: 'Macroscopic description', where: 'Section', key: 'macro' },
     { label: 'Prostate', where: 'Macroscopic description', key: 'macro', child: 'prostate' },
+    { label: 'Lymph node dissection', where: 'Macroscopic description', key: 'macro', child: 'lymphNode' },
     { label: 'Cytology', where: 'Section', key: 'cytology' },
     { label: 'Small biopsy', where: 'Section', key: 'biopsy' },
     { label: 'Gastric biopsy', where: 'Small biopsy', key: 'biopsy', child: 'gastric' },
@@ -6465,6 +6513,7 @@ document.addEventListener("DOMContentLoaded", () => {
           : item.key === 'formatter' ? (item.child === 'block' ? 'fmtBlockTab' : 'fmtReportTab')
           : item.key === 'resection' ? (item.child === 'prostateCancer' ? 'resectionProstateChip' : item.child === 'gastricCancer' ? 'resectionGastricChip' : 'resectionLungChip') : null;
         if(sel && $(sel)) $(sel).click();
+        if(item.key === 'macro' && window.setMacroType) window.setMacroType(item.child === 'lymphNode' ? 'lymphNode' : 'prostate');
       }
     }
     input.value = ''; render(); refresh(); input.blur();
@@ -6910,6 +6959,302 @@ document.addEventListener("DOMContentLoaded", () => {
     catch(e){ status.textContent = 'Copy failed — select the report and copy manually.'; status.className = 'status-msg err'; }
   });
   clearAll();
+})();
+  </script>
+  <script>
+/* ---------- Macroscopic description: switch between Prostate and Lymph node dissection ---------- */
+(function(){
+  const $ = id => document.getElementById(id);
+  const prosWrap = $('macroProstateWrap'), lndWrap = $('macroLndWrap');
+  if(!prosWrap || !lndWrap) return;
+  let current = 'prostate';
+  function setType(which){
+    current = which === 'lymphNode' ? 'lymphNode' : 'prostate';
+    prosWrap.hidden = current !== 'prostate';
+    lndWrap.hidden = current !== 'lymphNode';
+    const title = $('v2Title');
+    if(title && document.body.dataset.section === 'macro') title.textContent = current === 'lymphNode' ? 'Macroscopic description · Lymph node dissection' : 'Macroscopic description · Prostate';
+    document.dispatchEvent(new CustomEvent('macrotypechange'));
+  }
+  window.macroType = () => current;
+  window.setMacroType = setType;
+  document.addEventListener('macrotypechange', () => {});
+  const parentBtn = document.querySelector('.nav-btn[data-section="macro"]');
+  if(parentBtn) parentBtn.addEventListener('click', () => setType('prostate'));
+  window.addEventListener('hashchange', () => { if(location.hash.slice(1) === 'macro') setType('prostate'); });
+  setType('prostate');
+})();
+  </script>
+  <script>
+/* ---------- Macroscopic description > Lymph node dissection ---------- */
+(function(){
+  const $ = id => document.getElementById(id);
+  const input = $('lndInput');
+  if(!input) return;
+  const forms = $('lndForms');
+  const out = $('lndOutput');
+  const status = $('lndStatus');
+
+  const RECEIPT = {
+    formalin: ' is received in formalin',
+    fresh: ' is received fresh',
+    freshFormalin: ' is received fresh, then placed in formalin'
+  };
+  const WORDS = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+
+  const DEFAULTS = { receipt: 'fresh', pieces: '', how: '', ln: '', lnSize: '', blocks: '', blockCount: '', dims: [] };
+  let state = {};   // key -> field values
+  let specs = [];   // parsed specimens
+  let renderedSig = '';
+
+  function parse(text){
+    const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(l => l !== '');
+    const res = [];
+    const seen = {};
+    lines.forEach((line, i) => {
+      let label = '', desig = line;
+      const m = line.match(/^(\(?\s*(?:[IVXLCDM]+|\d+|[A-Z])\s*[.)\]])\s*(.*)$/);
+      if(m){ label = m[1].replace(/\s+/g, ''); desig = m[2].trim(); }
+      else { label = (ROMAN[i + 1] || String(i + 1)) + '.'; }
+      let key = label;
+      seen[label] = (seen[label] || 0) + 1;
+      if(seen[label] > 1) key = label + '#' + seen[label];
+      res.push({ key: key, label: label, desig: desig });
+    });
+    return res;
+  }
+
+  function st(key){
+    if(!state[key]) state[key] = JSON.parse(JSON.stringify(DEFAULTS));
+    return state[key];
+  }
+
+  function pieceCount(p){
+    if(p === 'one') return 1;
+    if(p === 'multiple') return 0;
+    const n = parseInt(p, 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function el(tag, attrs, text){
+    const e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function field(labelText, control){
+    const d = el('div', { 'class': 'lung-field' });
+    const l = el('label', { 'class': 'section-label' }, labelText);
+    d.append(l, control);
+    return d;
+  }
+  function select(opts, value, cls){
+    const s = el('select', cls ? { 'class': cls } : {});
+    opts.forEach(([v, t]) => { const o = el('option', { value: v }, t); s.appendChild(o); });
+    s.value = value;
+    return s;
+  }
+  function textInput(value, ph){
+    const i = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off' });
+    if(ph) i.placeholder = ph;
+    i.value = value || '';
+    return i;
+  }
+
+  function dimRow(key, idx, labelText){
+    const s = st(key);
+    const wrap = el('div', { 'class': 'lnd-dims' });
+    if(labelText) wrap.appendChild(el('span', { 'class': 'lnd-dim-label' }, labelText));
+    const row = el('div', { 'class': 'gas-dims lung-inline' });
+    const vals = s.dims[idx] || ['', '', ''];
+    [0, 1, 2].forEach(j => {
+      if(j) row.appendChild(el('span', {}, 'x'));
+      const inp = textInput(vals[j]);
+      inp.setAttribute('aria-label', (labelText ? labelText + ' ' : '') + 'dimension ' + (j + 1) + ' (cm)');
+      inp.addEventListener('input', () => {
+        const ss = st(key);
+        if(!ss.dims[idx]) ss.dims[idx] = ['', '', ''];
+        ss.dims[idx][j] = inp.value;
+        render();
+      });
+      row.appendChild(inp);
+    });
+    row.appendChild(el('span', {}, 'cm'));
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  function buildForm(spec){
+    const key = spec.key;
+    const s = st(key);
+    const box = el('div', { 'class': 'lung-group lnd-specimen', 'data-lnd-key': key });
+    const h = el('h3', {}, spec.label + ' ');
+    h.appendChild(el('span', { 'class': 'lnd-desig' }, spec.desig));
+    box.appendChild(h);
+    const grid = el('div', { 'class': 'lung-grid' });
+
+    const receipt = select([['', 'Not stated'], ['formalin', 'In formalin'], ['fresh', 'Fresh'], ['freshFormalin', 'Fresh, then placed in formalin']], s.receipt);
+    receipt.addEventListener('change', () => { st(key).receipt = receipt.value; render(); });
+    const rf = field('Receipt', receipt); rf.classList.add('pros-field');
+    grid.appendChild(rf);
+
+    const pieces = select([['', 'Not stated'], ['one', 'A piece'], ['2', 'Two pieces'], ['3', 'Three pieces'], ['4', 'Four pieces'], ['5', 'Five pieces'], ['6', 'Six pieces'], ['multiple', 'Multiple pieces']], s.pieces);
+    const pf = field('Fibroadipose tissue', pieces); pf.classList.add('pros-field');
+    grid.appendChild(pf);
+
+    const n = pieceCount(s.pieces);
+    let how = null;
+    if(n >= 2){
+      how = select([['', 'Not stated'], ['separate', 'Each piece measured separately'], ['aggregate', 'In aggregate']], s.how);
+      const hf = field('Measurement', how); hf.classList.add('pros-field');
+      grid.appendChild(hf);
+      how.addEventListener('change', () => { st(key).how = how.value; buildForms(true); render(); });
+    }
+    box.appendChild(grid);
+
+    pieces.addEventListener('change', () => { st(key).pieces = pieces.value; buildForms(true); render(); });
+
+    if(s.pieces === 'one' || s.pieces === 'multiple' || s.pieces === ''){
+      box.appendChild(dimRow(key, 0, s.pieces === 'multiple' ? 'Dimensions in aggregate' : 'Dimensions'));
+    } else if(n >= 2){
+      if(s.how === 'separate'){
+        for(let i = 0; i < n; i++) box.appendChild(dimRow(key, i, 'Piece ' + (i + 1) + ' dimensions'));
+      } else {
+        box.appendChild(dimRow(key, 0, 'Dimensions in aggregate'));
+      }
+    }
+
+    const grid2 = el('div', { 'class': 'lung-grid' });
+    grid2.style.marginTop = '0.75rem';
+    const ln = select([['', 'Not stated'], ['several', 'Several lymph nodes identified'], ['none', 'No definite lymph node identified']], s.ln);
+    const lf = field('Lymph nodes', ln); lf.classList.add('pros-field');
+    grid2.appendChild(lf);
+    let sizeField = null;
+    if(s.ln === 'several' || s.ln === ''){
+      const size = textInput(s.lnSize);
+      size.addEventListener('input', () => { st(key).lnSize = size.value; render(); });
+      sizeField = field('Largest lymph node (cm)', size);
+      grid2.appendChild(sizeField);
+    }
+    ln.addEventListener('change', () => { st(key).ln = ln.value; buildForms(true); render(); });
+
+    const blocks = select([['', 'Not stated'], ['representative', 'Representative sections submitted'], ['all', 'All embedded']], s.blocks);
+    blocks.addEventListener('change', () => { st(key).blocks = blocks.value; render(); });
+    const bf = field('Submission', blocks); bf.classList.add('pros-field');
+    grid2.appendChild(bf);
+    const bc = textInput(s.blockCount);
+    bc.setAttribute('inputmode', 'numeric');
+    bc.addEventListener('input', () => { st(key).blockCount = bc.value; render(); });
+    grid2.appendChild(field('Number of blocks', bc));
+    box.appendChild(grid2);
+    return box;
+  }
+
+  function buildForms(force){
+    const sig = specs.map(x => x.key).join('|');
+    if(!force && sig === renderedSig){
+      // Same specimens: update designation text only, keep inputs (and focus) intact.
+      specs.forEach(spec => {
+        const h = forms.querySelector('[data-lnd-key="' + CSS.escape(spec.key) + '"] h3 .lnd-desig');
+        if(h) h.textContent = spec.desig;
+      });
+      return;
+    }
+    renderedSig = sig;
+    forms.textContent = '';
+    specs.forEach(spec => forms.appendChild(buildForm(spec)));
+  }
+
+  const clean = v => String(v == null ? '' : v).trim().replace(/\s*cm$/i, '').trim();
+  const star = v => { const t = clean(v); return t === '' ? '*' : t; };
+  function dimText(key, idx){
+    const d = st(key).dims[idx] || ['', '', ''];
+    return star(d[0]) + ' x ' + star(d[1]) + ' x ' + star(d[2]);
+  }
+  function joinList(items){
+    if(items.length <= 1) return items.join('');
+    if(items.length === 2) return items[0] + ' and ' + items[1];
+    return items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+  }
+  function lowerFirst(s){ return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+
+  function tissueSentence(key){
+    const s = st(key);
+    const p = s.pieces;
+    if(p === 'one') return 'It consists of a piece of fibroadipose tissue measuring ' + dimText(key, 0) + ' cm.';
+    if(p === 'multiple') return 'It consists of multiple pieces of fibroadipose tissue measuring ' + dimText(key, 0) + ' cm in aggregate.';
+    const n = pieceCount(p);
+    if(n >= 2){
+      const noun = (WORDS[n] || String(n)) + ' pieces';
+      if(s.how === 'separate'){
+        const list = [];
+        for(let i = 0; i < n; i++) list.push(dimText(key, i) + ' cm');
+        return 'It consists of ' + noun + ' of fibroadipose tissue measuring ' + joinList(list) + ' respectively.';
+      }
+      return 'It consists of ' + noun + ' of fibroadipose tissue measuring ' + dimText(key, 0) + ' cm in aggregate.';
+    }
+    return 'It consists of * of fibroadipose tissue measuring ' + dimText(key, 0) + ' cm.';
+  }
+  function lnSentence(key){
+    const s = st(key);
+    if(s.ln === 'none') return 'No definite lymph node is identified.';
+    if(s.ln === 'several') return 'Several lymph nodes up to ' + star(s.lnSize) + ' cm across are identified and entirely submitted.';
+    return '*';
+  }
+  function blocksSentence(key){
+    const s = st(key);
+    const c = clean(s.blockCount);
+    const num = c === '' ? '*' : c;
+    const unit = c === '1' ? 'block' : 'blocks';
+    if(s.blocks === 'representative') return 'Representative sections are submitted in ' + num + ' ' + unit + '.';
+    if(s.blocks === 'all') return 'All embedded in ' + num + ' ' + unit + '.';
+    return '*';
+  }
+  function paragraph(spec){
+    const s = st(spec.key);
+    const receipt = RECEIPT[s.receipt] || '';
+    const desig = spec.desig === '' ? '*' : lowerFirst(spec.desig);
+    let t = spec.label + ' Specimen designated ' + desig + (receipt ? ',' + receipt : '') + '.';
+    t += ' ' + tissueSentence(spec.key);
+    t += ' ' + lnSentence(spec.key);
+    t += ' ' + blocksSentence(spec.key);
+    return t;
+  }
+  function render(){
+    out.textContent = specs.map(paragraph).join('\n\n');
+  }
+  function rebuild(force){
+    specs = parse(input.value);
+    buildForms(force);
+    render();
+  }
+
+  const SAMPLE_INPUT = 'I.    Lymph node, station 6, resection\nII.   Lymph node, station 1, resection\nIII.  Lymph node, station 2, resection';
+  const SAMPLE_STATE = {
+    'I.':   { receipt: 'fresh', pieces: 'one', how: '', ln: 'several', lnSize: '1.0', blocks: 'representative', blockCount: '5', dims: [['9.5', '5.0', '1.0']] },
+    'II.':  { receipt: 'fresh', pieces: 'multiple', how: '', ln: 'several', lnSize: '1.2', blocks: 'representative', blockCount: '3', dims: [['9.0', '4.5', '1.5']] },
+    'III.': { receipt: 'fresh', pieces: '2', how: 'separate', ln: 'none', lnSize: '', blocks: 'all', blockCount: '3', dims: [['3.0', '2.0', '1.0'], ['4.5', '3.0', '1.0']] }
+  };
+
+  input.addEventListener('input', () => rebuild(false));
+  $('lndSampleBtn').addEventListener('click', () => {
+    input.value = SAMPLE_INPUT;
+    state = JSON.parse(JSON.stringify(SAMPLE_STATE));
+    rebuild(true);
+    status.textContent = 'Sample case loaded.'; status.className = 'status-msg ok';
+  });
+  $('lndClearBtn').addEventListener('click', () => {
+    input.value = '';
+    state = {};
+    rebuild(true);
+    status.textContent = ''; status.className = 'status-msg';
+  });
+  $('lndCopyBtn').addEventListener('click', async () => {
+    try{ await navigator.clipboard.writeText(out.textContent); status.textContent = 'Copied to clipboard.'; status.className = 'status-msg ok'; }
+    catch(e){ status.textContent = 'Copy failed — select the description and copy manually.'; status.className = 'status-msg err'; }
+  });
+  rebuild(true);
 })();
   </script>
 </body>
